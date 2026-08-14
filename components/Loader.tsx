@@ -18,13 +18,6 @@ export default function Loader() {
   const barScale = useTransform(progress, [0, 100], [0, 1]);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("mophe_loader_seen") === "true";
-    } catch {
-      seen = false;
-    }
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -32,23 +25,18 @@ export default function Loader() {
     const finish = () => {
       if (done) return;
       done = true;
-      try {
-        sessionStorage.setItem("mophe_loader_seen", "true");
-      } catch {
-        // sessionStorage might be restricted
-      }
       setVisible(false);
       document.body.style.overflow = previousOverflow;
     };
 
-    const duration = seen ? 0.65 : 1.45;
+    const duration = 5;
     const controls = animate(progress, 100, {
       duration,
-      ease: [0.16, 1, 0.3, 1],
+      ease: "linear",
       onComplete: finish,
     });
 
-    const safety = window.setTimeout(finish, Math.ceil(duration * 1000) + 600);
+    const safety = window.setTimeout(finish, 5600);
 
     return () => {
       controls.stop();
