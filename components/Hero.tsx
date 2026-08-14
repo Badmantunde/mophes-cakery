@@ -77,7 +77,7 @@ export default function Hero() {
         >
           <Link
             href="/catalogue"
-            className="group inline-flex items-center justify-center gap-2 bg-[#94191D] text-[#FFF9E8] px-7 py-3 rounded-md font-bebas text-lg tracking-wider hover:bg-[#241712] transition-colors"
+            className="group inline-flex items-center justify-center gap-2 bg-[#94191D] text-[#FFF9E8] px-7 py-3 rounded-full font-bebas text-lg tracking-wider hover:bg-[#241712] transition-colors"
             onMouseEnter={() => setCursorText("EXPLORE")}
             onMouseLeave={() => setCursorText("")}
           >
@@ -86,7 +86,7 @@ export default function Hero() {
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center px-7 py-3 rounded-md border border-[#241712]/20 text-[#241712] font-bebas text-lg tracking-wider hover:border-[#241712] hover:bg-[#241712] hover:text-[#FFF9E8] transition-colors"
+            className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-[#241712]/20 text-[#241712] font-bebas text-lg tracking-wider hover:border-[#241712] hover:bg-[#241712] hover:text-[#FFF9E8] transition-colors"
             onMouseEnter={() => setCursorText("CUSTOM")}
             onMouseLeave={() => setCursorText("")}
           >
