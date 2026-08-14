@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Metadata } from "next";
-import { Award, Heart, ShieldCheck, Sparkles, Star, Gift } from "lucide-react";
+import { Sparkles, Gift } from "lucide-react";
 import Marquee from "@/components/Marquee";
 import CTASection from "@/components/CTASection";
 
@@ -49,7 +48,7 @@ export default function AboutPage() {
           </h2>
 
           <p className="font-jakarta text-base text-[#241712]/80 leading-relaxed">
-            On September 1st, Mophe's Cakery celebrates 4 years of baking devotion. We don't take shortcuts with pre-made mix compounds or artificial flavorings. Every layer cake sponge is baked from scratch with unbleached flour, farm-fresh eggs, and Madagascar vanilla.
+            On September 1st, Mophe&apos;s Cakery celebrates 4 years of baking devotion. We don&apos;t take shortcuts with pre-made mix compounds or artificial flavorings. Every layer cake sponge is baked from scratch with unbleached flour, farm-fresh eggs, and Madagascar vanilla.
           </p>
 
           <p className="font-jakarta text-sm text-[#241712]/70 leading-relaxed">

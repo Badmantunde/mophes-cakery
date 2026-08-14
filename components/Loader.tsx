@@ -3,20 +3,21 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+function getInitialLoadingState() {
+  if (typeof window === "undefined") return true;
+  try {
+    return sessionStorage.getItem("mophe_loader_seen") !== "true";
+  } catch {
+    return true;
+  }
+}
+
 export default function Loader() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(getInitialLoadingState);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    try {
-      const hasSeenLoader = sessionStorage.getItem("mophe_loader_seen");
-      if (hasSeenLoader) {
-        setLoading(false);
-        return;
-      }
-    } catch (e) {
-      // sessionStorage might be restricted in some browsers
-    }
+    if (!loading) return;
 
     const interval = setInterval(() => {
       setProgress((prev) => {
@@ -26,7 +27,9 @@ export default function Loader() {
             setLoading(false);
             try {
               sessionStorage.setItem("mophe_loader_seen", "true");
-            } catch (e) {}
+            } catch {
+              // sessionStorage might be restricted in some browsers
+            }
           }, 200);
           return 100;
         }
@@ -43,7 +46,7 @@ export default function Loader() {
       clearInterval(interval);
       clearTimeout(safetyTimer);
     };
-  }, []);
+  }, [loading]);
 
   return (
     <AnimatePresence>
@@ -56,7 +59,7 @@ export default function Loader() {
         >
           {/* Top Metadata */}
           <div className="flex items-center justify-between text-xs uppercase tracking-widest font-jakarta opacity-90">
-            <span>MOPHE'S CAKERY</span>
+            <span>MOPHE&apos;S CAKERY</span>
             <span className="bg-[#FFF9E8]/20 px-3 py-1 rounded-full border border-[#FFF9E8]/30">
               🎂 4 YEARS ON SEPT 1ST
             </span>

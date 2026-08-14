@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, Heart, ShieldCheck, Gift } from "lucide-react";
+import { ArrowUpRight, Heart, ShieldCheck, Gift } from "lucide-react";
 import { useCursor } from "@/components/CustomCursor";
 
 export default function BakerStory() {
@@ -68,7 +68,7 @@ export default function BakerStory() {
           </h2>
 
           <p className="font-jakarta text-base text-[#241712]/80 mt-6 leading-relaxed">
-            Founded on September 1st, 2022, Mophe's Cakery was born from a passionate devotion to uncompromised quality, rich flavors, and unforgettable celebration moments. On September 1st, we proudly celebrate 4 years of baking excellence in Lagos!
+            Founded on September 1st, 2022, Mophe&apos;s Cakery was born from a passionate devotion to uncompromised quality, rich flavors, and unforgettable celebration moments. On September 1st, we proudly celebrate 4 years of baking excellence in Lagos!
           </p>
 
           <p className="font-jakarta text-sm text-[#241712]/70 mt-4 leading-relaxed">

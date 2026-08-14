@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Metadata } from "next";
 import { Send, Phone, MapPin, Clock, CheckCircle } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { buildWhatsAppLink } from "@/lib/utils";
@@ -59,7 +58,7 @@ export default function ContactPage() {
           DIRECT ORDER & CUSTOM INQUIRIES
         </span>
         <h1 className="font-bebas text-6xl sm:text-8xl lg:text-9xl tracking-tight text-[#241712] mt-1">
-          LET'S BAKE TOGETHER
+          LET&apos;S BAKE TOGETHER
         </h1>
         <p className="font-jakarta text-sm sm:text-base text-[#241712]/75 max-w-xl mx-auto mt-4 leading-relaxed">
           Submit your order inquiry below or connect with Mophe directly on WhatsApp to reserve your celebration date.
@@ -124,9 +123,9 @@ export default function ContactPage() {
                 onChange={(e) => setSize(e.target.value)}
                 className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               >
-                <option value='6" Serves 8-10'>6" Serves 8–10</option>
-                <option value='8" Serves 14-16'>8" Serves 14–16</option>
-                <option value='10" Serves 22-26'>10" Serves 22–26</option>
+                <option value='6" Serves 8-10'>6&quot; Serves 8–10</option>
+                <option value='8" Serves 14-16'>8&quot; Serves 14–16</option>
+                <option value='10" Serves 22-26'>10&quot; Serves 22–26</option>
                 <option value="2-Tier Celebration Serves 40+">2-Tier Celebration Serves 40+</option>
               </select>
             </div>

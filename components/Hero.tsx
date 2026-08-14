@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Sparkles, Star, ArrowUpRight, Gift } from "lucide-react";
+import { Sparkles, Star, ArrowUpRight, Gift } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCursor } from "@/components/CustomCursor";
@@ -136,7 +136,7 @@ export default function Hero() {
           {/* Floating Top Pill Overlay */}
           <div className="absolute top-6 left-6 sm:top-8 sm:left-8 bg-[#FFF9E8]/95 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bebas tracking-widest text-[#94191D] border border-[#241712]/10 shadow-sm flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#C9652C] animate-pulse" />
-            <span>MOPHE'S CAKERY ★ EST. SEPT 1, 2022</span>
+            <span>MOPHE&apos;S CAKERY ★ EST. SEPT 1, 2022</span>
           </div>
 
           {/* Bottom Title on Image */}

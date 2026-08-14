@@ -18,7 +18,7 @@ export default function Footer() {
             <div>
               <Link href="/" className="inline-block">
                 <span className="font-bebas text-4xl sm:text-5xl tracking-wide text-[#FFF9E8]">
-                  MOPHE'S CAKERY
+                  MOPHE&apos;S CAKERY
                 </span>
               </Link>
 
@@ -109,7 +109,7 @@ export default function Footer() {
 
         {/* Bottom Metadata & Copyright */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between font-jakarta text-xs text-[#DCCDB3]/70 gap-4">
-          <div>© {new Date().getFullYear()} Mophe's Cakery. Founded Sept 1, 2022. All Rights Reserved.</div>
+          <div>© {new Date().getFullYear()} Mophe&apos;s Cakery. Founded Sept 1, 2022. All Rights Reserved.</div>
           <div className="flex items-center gap-1">
             <span>Crafted with</span>
             <Heart className="w-3.5 h-3.5 fill-[#94191D] text-[#94191D]" />

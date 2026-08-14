@@ -5,8 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, ShoppingBag, Sparkles } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { buildWhatsAppLink } from "@/lib/utils";
-import ProductCard from "@/components/ProductCard";
-
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

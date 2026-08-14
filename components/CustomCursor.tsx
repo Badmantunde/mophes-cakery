@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, createContext, useContext, ReactNode } from "react";
+import { useEffect, useState, createContext, useContext, ReactNode, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 
 interface CursorContextType {
@@ -19,6 +19,20 @@ const CursorContext = createContext<CursorContextType>({
 
 export const useCursor = () => useContext(CursorContext);
 
+function subscribeToPointerChanges(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia("(pointer: coarse)");
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => mediaQuery.removeEventListener("change", onStoreChange);
+}
+
+function getIsTouchDevice() {
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+function getServerIsTouchDevice() {
+  return true;
+}
+
 export function CursorProvider({ children }: { children: ReactNode }) {
   const [cursorText, setCursorText] = useState("");
   const [cursorVariant, setCursorVariant] = useState<"default" | "hover" | "product">("default");
@@ -34,15 +48,11 @@ export function CursorProvider({ children }: { children: ReactNode }) {
 function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
+  const isTouch = useSyncExternalStore(subscribeToPointerChanges, getIsTouchDevice, getServerIsTouchDevice);
   const { cursorText, cursorVariant } = useCursor();
 
   useEffect(() => {
-    // Disable custom cursor on touch screens or fine pointer unavailable
-    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
-      setIsTouch(true);
-      return;
-    }
+    if (isTouch) return;
 
     const updateMousePosition = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
@@ -61,7 +71,7 @@ function CustomCursor() {
       document.body.removeEventListener("mouseleave", handleMouseLeave);
       document.body.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, []);
+  }, [isTouch]);
 
   if (isTouch || !isVisible) return null;
 

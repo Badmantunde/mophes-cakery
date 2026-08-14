@@ -26,10 +26,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on path change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   const navLinks = [
     { label: "CATALOGUE", href: "/catalogue" },
@@ -55,7 +52,7 @@ export default function Navbar() {
             onMouseLeave={() => setCursorText("")}
           >
             <span className="font-bebas text-2xl sm:text-3xl tracking-wider text-[#94191D] group-hover:text-[#241712] transition-colors">
-              MOPHE'S CAKERY
+              MOPHE&apos;S CAKERY
             </span>
             <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-[#C9652C]"></span>
           </Link>
@@ -144,7 +141,7 @@ export default function Navbar() {
             {/* Header */}
             <div className="flex items-center justify-between">
               <span className="font-bebas text-2xl tracking-wider text-[#FFF9E8]">
-                MOPHE'S CAKERY
+                MOPHE&apos;S CAKERY
               </span>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -176,6 +173,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={item.href}
+                      onClick={closeMobileMenu}
                       className="font-bebas text-5xl sm:text-6xl tracking-tight text-[#FFF9E8] hover:text-[#DCCDB3] flex items-center justify-between border-b border-[#FFF9E8]/10 pb-2"
                     >
                       <span>{item.label}</span>
