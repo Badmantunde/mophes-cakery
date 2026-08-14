@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { Product, CategoryId } from "@/types/product";
 import { PRODUCTS } from "@/data/products";
 import CategoryFilter from "./CategoryFilter";
 import ProductCard from "./ProductCard";
 import ProductModal from "./ProductModal";
+
+const PAGE_SIZE = 8;
 
 interface CatalogueGridProps {
   initialCategory?: CategoryId;
@@ -24,7 +26,9 @@ export default function CatalogueGrid({
 }: CatalogueGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
   const [activeModalProduct, setActiveModalProduct] = useState<Product | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   // Filter products by category and search query
   const filteredProducts = useMemo(() => {
@@ -39,6 +43,26 @@ export default function CatalogueGrid({
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, searchQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const pagedProducts = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return filteredProducts.slice(start, start + PAGE_SIZE);
+  }, [filteredProducts, page]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [selectedCategory, searchQuery]);
+
+  const goToPage = (next: number) => {
+    const clamped = Math.min(Math.max(next, 1), totalPages);
+    if (clamped === page) return;
+    setPage(clamped);
+    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const rangeStart = filteredProducts.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(page * PAGE_SIZE, filteredProducts.length);
 
   // Category counts
   const categoryCounts = useMemo(() => {
@@ -93,10 +117,14 @@ export default function CatalogueGrid({
           </div>
         )}
 
-        {/* Products Grid: 4-col desktop, 3-col tablet, 2-col mobile */}
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Products Grid: 1-col mobile, 2-col small, 3-col tablet, 4-col desktop */}
+        <motion.div
+          ref={gridRef}
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 scroll-mt-28"
+        >
           <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product, index) => (
+            {pagedProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -106,6 +134,64 @@ export default function CatalogueGrid({
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {filteredProducts.length > 0 && totalPages > 1 && (
+          <nav
+            aria-label="Catalogue pages"
+            className="mt-12 pt-8 border-t border-[#241712]/10 flex flex-col items-center gap-5"
+          >
+            <p className="font-jakarta text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#94191D] font-semibold">
+              Showing {String(rangeStart).padStart(2, "0")}–{String(rangeEnd).padStart(2, "0")} of{" "}
+              {String(filteredProducts.length).padStart(2, "0")}
+            </p>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+                className="inline-flex items-center justify-center gap-1 h-11 px-4 rounded-full border border-[#241712]/20 text-[#241712] font-bebas text-base tracking-wider hover:border-[#241712] hover:bg-[#241712] hover:text-[#FFF9E8] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                aria-label="Previous page"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">PREV</span>
+              </button>
+
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => {
+                  const isActive = n === page;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => goToPage(n)}
+                      aria-current={isActive ? "page" : undefined}
+                      aria-label={`Page ${n}`}
+                      className={`min-w-11 h-11 px-3 rounded-full font-bebas text-lg tracking-wider transition-colors ${
+                        isActive
+                          ? "bg-[#94191D] text-[#FFF9E8]"
+                          : "bg-[#FFF9E8] text-[#241712] border border-[#241712]/10 hover:border-[#94191D] hover:text-[#94191D]"
+                      }`}
+                    >
+                      {String(n).padStart(2, "0")}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+                className="inline-flex items-center justify-center gap-1 h-11 px-4 rounded-full border border-[#241712]/20 text-[#241712] font-bebas text-base tracking-wider hover:border-[#241712] hover:bg-[#241712] hover:text-[#FFF9E8] transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                aria-label="Next page"
+              >
+                <span className="hidden sm:inline">NEXT</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </nav>
+        )}
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (
