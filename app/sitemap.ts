@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/products";
+import { ARTICLES } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://mophescakery.com";
@@ -8,6 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/catalogue/${product.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  const articleUrls = ARTICLES.map((article) => ({
+    url: `${baseUrl}/journal/${article.slug}`,
+    lastModified: new Date(article.date),
+    changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
@@ -36,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/journal`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
     ...productUrls,
+    ...articleUrls,
   ];
 }

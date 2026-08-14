@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const milestones = [
     { year: "SEPT 1, 2022", title: "THE FOUNDING", desc: "Mophe's Cakery launched on September 1st, crafting custom layer cakes from a passionate Lagos kitchen." },
-    { year: "2023", title: "STUDIO EXPANSION", desc: "Expanded our Victoria Island kitchen, adding savory meat pies, samosas, and small chops catering." },
+    { year: "2023", title: "STUDIO EXPANSION", desc: "Expanded our Lagos kitchen, adding savory meat pies, samosas, and small chops catering." },
     { year: "2024–2025", title: "DRINKS & MOCKTAILS", desc: "Introduced our signature hibiscus zobo elixirs, craft mocktails, and fresh botanical iced teas." },
     { year: "SEPT 1, 2026", title: "4TH ANNIVERSARY", desc: "Celebrating 4 wonderful years of artisan baking excellence with our permanent digital product catalogue!" },
   ];
@@ -55,26 +55,26 @@ export default function AboutPage() {
             Our savory small chops and French viennoiserie undergo meticulous preparation, ensuring shatteringly crisp pastry shells, rich fillings, and authentic Nigerian spices in every bite.
           </p>
 
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#241712]/15 text-center">
-            <div className="p-4 rounded-2xl bg-[#FFF9E8] border border-[#241712]/10">
-              <span className="font-bebas text-3xl text-[#94191D] block">4 YEARS</span>
-              <span className="font-jakarta text-xs text-[#241712]/70">SEPT 1ST ANNIVERSARY</span>
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-[#241712]/15 text-center">
+            <div className="p-2.5 sm:p-4 rounded-xl bg-[#FFF9E8] border border-[#241712]/10">
+              <span className="font-bebas text-xl sm:text-3xl text-[#94191D] block">4 YEARS</span>
+              <span className="font-jakarta text-[9px] sm:text-xs text-[#241712]/70">SEPT 1ST</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#FFF9E8] border border-[#241712]/10">
-              <span className="font-bebas text-3xl text-[#94191D] block">100%</span>
-              <span className="font-jakarta text-xs text-[#241712]/70">NATURAL FLAVOR</span>
+            <div className="p-2.5 sm:p-4 rounded-xl bg-[#FFF9E8] border border-[#241712]/10">
+              <span className="font-bebas text-xl sm:text-3xl text-[#94191D] block">100%</span>
+              <span className="font-jakarta text-[9px] sm:text-xs text-[#241712]/70">NATURAL</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#FFF9E8] border border-[#241712]/10">
-              <span className="font-bebas text-3xl text-[#94191D] block">10K+</span>
-              <span className="font-jakarta text-xs text-[#241712]/70">CELEBRATIONS</span>
+            <div className="p-2.5 sm:p-4 rounded-xl bg-[#FFF9E8] border border-[#241712]/10">
+              <span className="font-bebas text-xl sm:text-3xl text-[#94191D] block">10K+</span>
+              <span className="font-jakarta text-[9px] sm:text-xs text-[#241712]/70">CELEBRATIONS</span>
             </div>
           </div>
         </div>
 
         <div className="lg:col-span-6 relative">
-          <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#FFF9E8] shadow-2xl">
+          <div className="relative aspect-[4/5] rounded-xl md:rounded-3xl overflow-hidden border-2 md:border-4 border-[#FFF9E8] shadow-2xl">
             <Image
-              src="/images/chef2.JPG"
+              src="/images/chef2.webp"
               alt="Head Pastry Chef Mophe in kitchen studio"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -109,7 +109,7 @@ export default function AboutPage() {
           {milestones.map((m) => (
             <div
               key={m.year}
-              className="bg-[#FFF9E8] rounded-3xl p-6 border border-[#241712]/10 shadow-xs flex flex-col justify-between"
+              className="bg-[#FFF9E8] rounded-xl md:rounded-2xl p-6 border border-[#241712]/10 shadow-xs flex flex-col justify-between"
             >
               <div>
                 <span className="font-bebas text-3xl text-[#94191D]">{m.year}</span>

@@ -18,7 +18,7 @@ export default function CTASection() {
         className="hidden lg:block absolute top-12 left-12 w-48 h-48 rounded-full overflow-hidden border-2 border-[#FFF9E8]/20 shadow-2xl opacity-80 pointer-events-none"
       >
         <Image
-          src="/images/62a4f0f5-8bec-4008-811e-3239c90a0b7c.png"
+          src="/images/62a4f0f5-8bec-4008-811e-3239c90a0b7c.webp"
           alt=""
           fill
           sizes="200px"
@@ -32,7 +32,7 @@ export default function CTASection() {
         className="hidden lg:block absolute bottom-12 right-12 w-56 h-56 rounded-full overflow-hidden border-2 border-[#FFF9E8]/20 shadow-2xl opacity-80 pointer-events-none"
       >
         <Image
-          src="/images/103acc50-d646-487b-8a51-1ba6c207f52e.png"
+          src="/images/103acc50-d646-487b-8a51-1ba6c207f52e.webp"
           alt=""
           fill
           sizes="220px"

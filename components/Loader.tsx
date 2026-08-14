@@ -1,92 +1,123 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
-function getInitialLoadingState() {
-  if (typeof window === "undefined") return true;
-  try {
-    return sessionStorage.getItem("mophe_loader_seen") !== "true";
-  } catch {
-    return true;
-  }
-}
+import {
+  animate,
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useTransform,
+} from "framer-motion";
 
 export default function Loader() {
-  const [loading, setLoading] = useState(getInitialLoadingState);
-  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const progress = useMotionValue(0);
+  const percentLabel = useTransform(progress, (value) =>
+    Math.round(value).toString().padStart(3, "0")
+  );
+  const barScale = useTransform(progress, [0, 100], [0, 1]);
 
   useEffect(() => {
-    if (!loading) return;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("mophe_loader_seen") === "true";
+    } catch {
+      seen = false;
+    }
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setLoading(false);
-            try {
-              sessionStorage.setItem("mophe_loader_seen", "true");
-            } catch {
-              // sessionStorage might be restricted in some browsers
-            }
-          }, 200);
-          return 100;
-        }
-        return prev + 35;
-      });
-    }, 80);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    // Safety fallback: guaranteed unmount after 1000ms
-    const safetyTimer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      try {
+        sessionStorage.setItem("mophe_loader_seen", "true");
+      } catch {
+        // sessionStorage might be restricted
+      }
+      setVisible(false);
+      document.body.style.overflow = previousOverflow;
+    };
+
+    const duration = seen ? 0.65 : 1.45;
+    const controls = animate(progress, 100, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onComplete: finish,
+    });
+
+    const safety = window.setTimeout(finish, Math.ceil(duration * 1000) + 600);
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(safetyTimer);
+      controls.stop();
+      window.clearTimeout(safety);
+      document.body.style.overflow = previousOverflow;
     };
-  }, [loading]);
+  }, [progress]);
 
   return (
     <AnimatePresence>
-      {loading && (
+      {visible && (
         <motion.div
           key="loader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.4 } }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#94191D] p-8 text-[#FFF9E8] bg-grain pointer-events-auto"
+          initial={{ y: 0 }}
+          exit={{
+            y: "-100%",
+            transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+          }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#94191D] px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-10 text-[#FFF9E8] bg-grain"
         >
-          {/* Top Metadata */}
-          <div className="flex items-center justify-between text-xs uppercase tracking-widest font-jakarta opacity-90">
+          <div className="flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-[0.22em] font-jakarta text-[#FFF9E8]/80">
             <span>MOPHE&apos;S CAKERY</span>
-            <span className="bg-[#FFF9E8]/20 px-3 py-1 rounded-full border border-[#FFF9E8]/30">
-              🎂 4 YEARS ON SEPT 1ST
-            </span>
+            <span>LAGOS</span>
           </div>
 
-          {/* Center Brand Title */}
           <div className="my-auto text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="font-jakarta text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#DCCDB3]"
+            >
+              EST. SEPT 1, 2022
+            </motion.p>
             <motion.h1
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3 }}
-              className="font-bebas text-6xl sm:text-8xl md:text-9xl tracking-tight leading-none text-[#FFF9E8]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="font-bebas text-[18vw] sm:text-8xl md:text-9xl tracking-tight leading-[0.82] text-[#FFF9E8] mt-3"
             >
               BAKE TODAY
             </motion.h1>
-            <p className="mt-2 font-playfair italic text-sm sm:text-base text-[#DCCDB3]">
-              EST. SEPT 1, 2022 • Celebrating 4 Years of Artisan Baking
-            </p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mt-3 font-playfair italic text-sm sm:text-base text-[#DCCDB3]"
+            >
+              Four years of artisan baking
+            </motion.p>
           </div>
 
-          {/* Bottom Progress Counter */}
-          <div className="flex items-end justify-between border-t border-[#FFF9E8]/20 pt-4">
-            <span className="font-jakarta text-xs uppercase tracking-widest opacity-70">
-              FRESH EVERY DAY
-            </span>
-            <div className="font-bebas text-4xl md:text-5xl tracking-widest text-[#FFF9E8]">
-              {Math.min(progress, 100)}%
+          <div className="relative">
+            <div className="flex items-end justify-between pb-4">
+              <span className="font-jakarta text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#FFF9E8]/70">
+                Loading the oven
+              </span>
+              <div className="flex items-baseline gap-1 font-bebas text-[#FFF9E8] tabular-nums leading-none">
+                <motion.span className="text-5xl sm:text-6xl md:text-7xl tracking-tight">
+                  {percentLabel}
+                </motion.span>
+                <span className="text-lg sm:text-2xl text-[#DCCDB3]">%</span>
+              </div>
+            </div>
+            <div className="h-px w-full bg-[#FFF9E8]/20 overflow-hidden">
+              <motion.div
+                className="h-full origin-left bg-[#FFF9E8]"
+                style={{ scaleX: barScale }}
+              />
             </div>
           </div>
         </motion.div>

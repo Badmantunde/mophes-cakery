@@ -21,12 +21,12 @@ export default function BakerStory() {
           className="lg:col-span-6 relative"
         >
           <div
-            className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#FFF9E8] shadow-2xl group"
+            className="relative w-full aspect-[4/5] rounded-xl md:rounded-3xl overflow-hidden border-2 md:border-4 border-[#FFF9E8] shadow-2xl group"
             onMouseEnter={() => setCursorText("BAKER")}
             onMouseLeave={() => setCursorText("")}
           >
             <Image
-              src="/images/chef.JPG"
+              src="/images/chef.webp"
               alt="Mophe, Founder and Head Baker"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -41,7 +41,7 @@ export default function BakerStory() {
           </div>
 
           {/* Floating Badge Card Overlapping Image */}
-          <div className="absolute -bottom-6 -right-4 sm:right-6 bg-[#94191D] text-[#FFF9E8] p-5 rounded-2xl shadow-xl max-w-[230px] border border-[#FFF9E8]/20">
+          <div className="absolute -bottom-4 right-3 sm:-bottom-6 sm:right-6 bg-[#94191D] text-[#FFF9E8] p-4 sm:p-5 rounded-xl md:rounded-2xl shadow-xl max-w-[200px] sm:max-w-[230px] border border-[#FFF9E8]/20">
             <Gift className="w-8 h-8 text-[#C9652C] mb-2" />
             <span className="font-bebas text-2xl leading-none block">4 YEARS ON SEPT 1ST</span>
             <span className="font-jakarta text-xs text-[#DCCDB3] block mt-1">

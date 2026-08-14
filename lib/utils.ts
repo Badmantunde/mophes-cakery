@@ -1,3 +1,7 @@
+export const WHATSAPP_NUMBER = "2348078681616";
+export const WHATSAPP_DISPLAY = "+234 807 868 1616";
+export const CONTACT_EMAIL = "Emekadorcas11@gmail.com";
+
 export function formatPrice(amount: number): string {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -11,7 +15,7 @@ export function buildWhatsAppLink(
   selectedSize?: string,
   customNotes?: string
 ): string {
-  const phoneNumber = "2348001234567"; // Nigerian international format
+  const phoneNumber = WHATSAPP_NUMBER;
   let message = `Hi Mophe! I would like to order "${productName}" from Mophe's Cakery catalogue.`;
   if (selectedSize) {
     message += `\nSize/Portion: ${selectedSize}`;

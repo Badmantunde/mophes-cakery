@@ -63,7 +63,7 @@ function ProductModalContent({
   const whatsappUrl = buildWhatsAppLink(product.name, selectedSize);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10">
       {/* Backdrop */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -100,7 +100,7 @@ function ProductModalContent({
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="relative z-10 w-full max-w-5xl max-h-[90vh] bg-[#F5F0D8] rounded-[2.5rem] overflow-hidden border border-[#FFF9E8]/30 shadow-2xl flex flex-col lg:flex-row bg-grain no-scrollbar overflow-y-auto"
+        className="relative z-10 w-full max-w-5xl max-h-[90vh] bg-[#F5F0D8] rounded-xl md:rounded-3xl overflow-hidden border border-[#FFF9E8]/30 shadow-2xl flex flex-col lg:flex-row bg-grain no-scrollbar overflow-y-auto"
       >
         {/* Close Button */}
         <button
@@ -112,8 +112,8 @@ function ProductModalContent({
         </button>
 
         {/* LEFT: Image Gallery / Main Image */}
-        <div className="lg:w-1/2 relative min-h-[350px] lg:min-h-[550px] bg-[#241712] flex flex-col justify-between p-4">
-          <div className="relative w-full h-full min-h-[300px] lg:min-h-[450px] rounded-2xl overflow-hidden">
+        <div className="lg:w-1/2 relative min-h-[240px] lg:min-h-[550px] bg-[#241712] flex flex-col justify-between p-3 sm:p-4">
+          <div className="relative w-full h-full min-h-[220px] sm:min-h-[300px] lg:min-h-[450px] rounded-lg md:rounded-2xl overflow-hidden">
             <Image
               src={images[activeImageIndex] || product.image}
               alt={product.name}
@@ -135,7 +135,7 @@ function ProductModalContent({
                     activeImageIndex === idx ? "border-[#94191D] scale-105" : "border-transparent opacity-60"
                   }`}
                 >
-                  <Image src={img} alt="" fill className="object-cover" />
+                  <Image src={img} alt="" fill className="object-cover" sizes="64px" />
                 </button>
               ))}
             </div>
@@ -143,7 +143,7 @@ function ProductModalContent({
         </div>
 
         {/* RIGHT: Product Specs & Direct Order Actions */}
-        <div className="lg:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+        <div className="lg:w-1/2 p-5 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs font-jakarta tracking-widest text-[#94191D] font-semibold uppercase">
               <span>{product.categoryLabel} ★ ITEM #{product.number}</span>

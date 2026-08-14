@@ -26,6 +26,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mophescakery.com"),
   title: "Mophe's Cakery | Luxury Bakery & Digital Product Catalogue",
   description:
     "Explore the official digital catalogue for Mophe's Cakery. Handcrafted celebration cakes, 72-hour laminated pastries, and artisan dessert boxes baked fresh daily in Lagos.",
@@ -36,6 +37,10 @@ export const metadata: Metadata = {
     "croissants",
     "red velvet cake",
     "Lagos bakery",
+    "cake maker in Lagos",
+    "baker in Lekki",
+    "baker in Command",
+    "custom cakes Lagos",
     "Mophe Cakery",
   ],
   openGraph: {
@@ -46,10 +51,10 @@ export const metadata: Metadata = {
     siteName: "Mophe's Cakery",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85",
-        width: 1200,
-        height: 630,
-        alt: "Mophe's Cakery Signature Cake",
+        url: "/images/heroimage.webp",
+        width: 1920,
+        height: 1280,
+        alt: "Mophe's Cakery Signature Cakes",
       },
     ],
     locale: "en_US",
@@ -66,16 +71,16 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Bakery",
     name: "Mophe's Cakery",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/heroimage.webp",
     description:
       "Luxury bakery & digital product catalogue offering handcrafted layer cakes, artisan pastries, and dessert boxes.",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Victoria Island",
-      addressRegion: "Lagos",
+      addressLocality: "Lagos",
       addressCountry: "NG",
     },
+    email: "Emekadorcas11@gmail.com",
+    telephone: "+2348078681616",
     openingHours: "Tu-Su 08:00-18:00",
     priceRange: "$$",
   };

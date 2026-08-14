@@ -70,7 +70,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* LEFT: Product Photography (Cols 1-7) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-[#FFF9E8] shadow-2xl bg-[#241712]">
+            <div className="relative w-full aspect-[4/5] rounded-xl md:rounded-3xl overflow-hidden border-2 md:border-4 border-[#FFF9E8] shadow-2xl bg-[#241712]">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -90,9 +90,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 {product.gallery.map((imgUrl, i) => (
                   <div
                     key={i}
-                    className="relative aspect-square rounded-2xl overflow-hidden border-2 border-[#FFF9E8] shadow-md"
+                    className="relative aspect-square rounded-lg md:rounded-2xl overflow-hidden border-2 border-[#FFF9E8] shadow-md"
                   >
-                    <Image src={imgUrl} alt="" fill className="object-cover" />
+                    <Image src={imgUrl} alt="" fill className="object-cover" sizes="(max-width: 1024px) 30vw, 18vw" />
                   </div>
                 ))}
               </div>
@@ -100,7 +100,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </div>
 
           {/* RIGHT: Product Details & Direct Order CTA (Cols 8-12) */}
-          <div className="lg:col-span-5 bg-[#FFF9E8] rounded-[2.5rem] p-8 sm:p-10 border border-[#241712]/10 shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#FFF9E8] rounded-xl md:rounded-3xl p-6 sm:p-10 border border-[#241712]/10 shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs font-jakarta tracking-widest text-[#94191D] font-semibold uppercase">
                 <span>{product.categoryLabel} ★ ITEM #{product.number}</span>
@@ -209,13 +209,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {relatedProducts.map((rel) => (
                 <Link key={rel.id} href={`/catalogue/${rel.slug}`}>
-                  <div className="group bg-[#FFF9E8] rounded-3xl p-4 border border-[#241712]/10 shadow-xs hover:shadow-lg transition-all duration-300">
-                    <div className="relative aspect-[4/5] rounded-2xl overflow-hidden mb-3">
+                  <div className="group bg-[#FFF9E8] rounded-xl md:rounded-2xl p-3 sm:p-4 border border-[#241712]/10 shadow-xs hover:shadow-lg transition-all duration-300">
+                    <div className="relative aspect-[4/5] rounded-lg md:rounded-xl overflow-hidden mb-3">
                       <Image
                         src={rel.image}
                         alt={rel.name}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 100vw, 33vw"
                       />
                     </div>
                     <span className="font-jakarta text-xs text-[#94191D] font-semibold">{rel.categoryLabel}</span>

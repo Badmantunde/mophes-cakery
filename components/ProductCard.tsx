@@ -27,12 +27,12 @@ export default function ProductCard({
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.4 }}
       onClick={() => onSelect(product)}
-      className="group cursor-pointer flex flex-col h-full bg-[#FFF9E8] rounded-3xl p-3 border border-[#241712]/10 shadow-xs hover:shadow-xl transition-all duration-500 overflow-hidden"
+      className="group cursor-pointer flex flex-col h-full bg-[#FFF9E8] rounded-xl md:rounded-2xl p-2 sm:p-3 border border-[#241712]/10 shadow-xs hover:shadow-xl transition-all duration-500 overflow-hidden"
       onMouseEnter={() => setCursorText("VIEW")}
       onMouseLeave={() => setCursorText("")}
     >
       {/* Product Image Container — Uniform Aspect Ratio 4:5 across all cards */}
-      <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[#241712]/5">
+      <div className="relative w-full aspect-[4/5] rounded-lg md:rounded-xl overflow-hidden bg-[#241712]/5">
         <Image
           src={product.image}
           alt={product.name}
@@ -40,6 +40,7 @@ export default function ProductCard({
           priority={priority}
           className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          quality={75}
         />
 
         {/* Top Badges overlay */}
@@ -48,8 +49,9 @@ export default function ProductCard({
             {product.number}
           </span>
           {product.featured && (
-            <span className="flex items-center gap-1 bg-[#C9652C] text-[#FFF9E8] text-[10px] font-jakarta font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-xs">
-              <Sparkles className="w-3 h-3" /> FEATURED
+            <span className="flex items-center gap-1 bg-[#C9652C] text-[#FFF9E8] text-[10px] font-jakarta font-semibold px-2 py-1 rounded-full uppercase tracking-wider shadow-xs">
+              <Sparkles className="w-3 h-3" />
+              <span className="hidden sm:inline">FEATURED</span>
             </span>
           )}
         </div>
@@ -67,7 +69,7 @@ export default function ProductCard({
         <div>
           <div className="flex items-center justify-between text-xs font-jakarta text-[#94191D] uppercase tracking-widest font-semibold">
             <span>{product.categoryLabel}</span>
-            <span className="text-[10px] bg-[#94191D]/10 text-[#94191D] px-2 py-0.5 rounded-md font-jakarta font-medium">
+            <span className="hidden sm:inline-block text-[10px] bg-[#94191D]/10 text-[#94191D] px-2 py-0.5 rounded-md font-jakarta font-medium">
               VIEW DETAILS
             </span>
           </div>

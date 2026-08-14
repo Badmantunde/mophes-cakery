@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Phone, MapPin, Clock, CheckCircle } from "lucide-react";
+import { Send, Phone, MapPin, Clock, CheckCircle, Mail } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
-import { buildWhatsAppLink } from "@/lib/utils";
+import { buildWhatsAppLink, WHATSAPP_DISPLAY, CONTACT_EMAIL } from "@/lib/utils";
 
 export default function ContactPage() {
   const [eventType, setEventType] = useState("Birthday");
@@ -42,7 +42,7 @@ export default function ContactPage() {
     },
     {
       q: "Do you offer delivery or pickup only?",
-      a: "We offer both! You can pick up directly from our Victoria Island studio kitchen or select doorstep delivery across Lagos.",
+      a: "We offer both! You can pick up from our Lagos studio kitchen or select doorstep delivery across Lagos.",
     },
     {
       q: "Can I request custom dietary accommodations?",
@@ -67,7 +67,7 @@ export default function ContactPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* LEFT: Custom Order Inquiry Form (Cols 1-7) */}
-        <div className="lg:col-span-7 bg-[#FFF9E8] rounded-[2.5rem] p-8 sm:p-12 border border-[#241712]/10 shadow-xl">
+        <div className="lg:col-span-7 bg-[#FFF9E8] rounded-xl md:rounded-3xl p-5 sm:p-12 border border-[#241712]/10 shadow-xl">
           <span className="font-jakarta text-xs uppercase tracking-widest text-[#94191D] font-semibold">
             STEP-BY-STEP BUILDER
           </span>
@@ -84,7 +84,7 @@ export default function ContactPage() {
               <select
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               >
                 <option value="Birthday Celebration">Birthday Celebration</option>
                 <option value="Wedding & Tiered Cake">Wedding & Tiered Cake</option>
@@ -102,7 +102,7 @@ export default function ContactPage() {
               <select
                 value={flavor}
                 onChange={(e) => setFlavor(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               >
                 <option value="Velvet Pistachio Rose">Velvet Pistachio Rose</option>
                 <option value="70% Truffle Dark Chocolate">70% Truffle Dark Chocolate</option>
@@ -121,7 +121,7 @@ export default function ContactPage() {
               <select
                 value={size}
                 onChange={(e) => setSize(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               >
                 <option value='6" Serves 8-10'>6&quot; Serves 8–10</option>
                 <option value='8" Serves 14-16'>8&quot; Serves 14–16</option>
@@ -139,7 +139,7 @@ export default function ContactPage() {
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               />
             </div>
 
@@ -153,7 +153,7 @@ export default function ContactPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Mention any custom inscription, allergy needs, or color palette ideas..."
-                className="w-full px-4 py-3.5 rounded-2xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#F5F0D8] border border-[#241712]/15 font-jakarta text-sm text-[#241712] focus:outline-none focus:border-[#94191D]"
               />
             </div>
 
@@ -178,7 +178,7 @@ export default function ContactPage() {
         {/* RIGHT: Contact Cards, Hours & FAQs (Cols 8-12) */}
         <div className="lg:col-span-5 space-y-8">
           {/* Quick Contact Box */}
-          <div className="bg-[#241712] text-[#FFF9E8] rounded-[2.5rem] p-8 border border-[#FFF9E8]/10 shadow-xl space-y-6">
+          <div className="bg-[#241712] text-[#FFF9E8] rounded-xl md:rounded-3xl p-6 sm:p-8 border border-[#FFF9E8]/10 shadow-xl space-y-6">
             <span className="block font-jakarta text-xs uppercase tracking-widest text-[#C9652C] font-semibold">
               DIRECT CHANNELS
             </span>
@@ -189,7 +189,22 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="font-bebas text-xl">WHATSAPP / PHONE</span>
-                <p className="font-jakarta text-xs text-[#DCCDB3]">+234 800 123 4567</p>
+                <p className="font-jakarta text-xs text-[#DCCDB3]">{WHATSAPP_DISPLAY}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="p-3 rounded-full bg-[#94191D] text-[#FFF9E8]">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="font-bebas text-xl">EMAIL</span>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-jakarta text-xs text-[#DCCDB3] hover:text-[#FFF9E8] transition-colors block"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </div>
             </div>
 
@@ -209,13 +224,13 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="font-bebas text-xl">STUDIO KITCHEN</span>
-                <p className="font-jakarta text-xs text-[#DCCDB3]">Victoria Island, Lagos, Nigeria</p>
+                <p className="font-jakarta text-xs text-[#DCCDB3]">Lagos</p>
               </div>
             </div>
           </div>
 
           {/* Pickup Hours */}
-          <div className="bg-[#FFF9E8] rounded-[2.5rem] p-8 border border-[#241712]/10 shadow-md">
+          <div className="bg-[#FFF9E8] rounded-xl md:rounded-3xl p-6 sm:p-8 border border-[#241712]/10 shadow-md">
             <div className="flex items-center gap-3 mb-4">
               <Clock className="w-6 h-6 text-[#94191D]" />
               <h3 className="font-bebas text-3xl text-[#241712]">PICKUP HOURS</h3>
@@ -237,7 +252,7 @@ export default function ContactPage() {
           </div>
 
           {/* FAQs */}
-          <div className="bg-[#F5F0D8] rounded-[2.5rem] p-8 border border-[#241712]/15 shadow-sm space-y-4">
+          <div className="bg-[#F5F0D8] rounded-xl md:rounded-3xl p-6 sm:p-8 border border-[#241712]/15 shadow-sm space-y-4">
             <h3 className="font-bebas text-3xl text-[#241712]">FREQUENT QUESTIONS</h3>
             {faqs.map((f, i) => (
               <div key={i} className="pt-3 border-t border-[#241712]/10">

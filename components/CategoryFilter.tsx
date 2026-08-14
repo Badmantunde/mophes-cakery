@@ -26,7 +26,7 @@ export default function CategoryFilter({
   ];
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-8">
+    <div className="flex items-center gap-2 sm:gap-3 my-6 sm:my-8 -mx-4 px-4 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center">
       {filterOptions.map((opt) => {
         const isActive = selectedCategory === opt.id;
         const count = counts ? counts[opt.id] : null;
@@ -35,7 +35,7 @@ export default function CategoryFilter({
           <button
             key={opt.id}
             onClick={() => onSelectCategory(opt.id)}
-            className={`relative px-5 py-2.5 rounded-full font-bebas text-lg sm:text-xl tracking-wider transition-all duration-300 ${
+            className={`relative shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-bebas text-base sm:text-xl tracking-wider transition-all duration-300 ${
               isActive
                 ? "text-[#FFF9E8]"
                 : "text-[#241712] hover:text-[#94191D] bg-[#FFF9E8]/70 border border-[#241712]/10"

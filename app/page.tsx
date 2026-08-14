@@ -6,6 +6,7 @@ import EditorialSection from "@/components/EditorialSection";
 import BakerStory from "@/components/BakerStory";
 import HowItWorks from "@/components/HowItWorks";
 import InstagramSection from "@/components/InstagramSection";
+import JournalTeaser from "@/components/JournalTeaser";
 import CTASection from "@/components/CTASection";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
       <EditorialSection />
       <BakerStory />
       <HowItWorks />
+      <JournalTeaser />
       <InstagramSection />
       <CTASection />
     </>

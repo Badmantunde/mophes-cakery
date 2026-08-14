@@ -96,11 +96,12 @@ export default function CatalogueGrid({
         {/* Products Grid: 4-col desktop, 3-col tablet, 2-col mobile */}
         <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 onSelect={(prod) => setActiveModalProduct(prod)}
+                priority={index < 4}
               />
             ))}
           </AnimatePresence>
@@ -108,7 +109,7 @@ export default function CatalogueGrid({
 
         {/* Empty State */}
         {filteredProducts.length === 0 && (
-          <div className="text-center py-20 bg-[#FFF9E8] rounded-3xl border border-[#241712]/10 my-8">
+          <div className="text-center py-20 bg-[#FFF9E8] rounded-xl md:rounded-2xl border border-[#241712]/10 my-8">
             <h3 className="font-bebas text-3xl text-[#94191D]">NO PRODUCTS FOUND</h3>
             <p className="font-jakarta text-sm text-[#241712]/70 mt-1">
               Try adjusting your search filter or category selection.

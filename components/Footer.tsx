@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Heart, MapPin, Clock, Phone, Gift } from "lucide-react";
+import { ArrowUpRight, Heart, MapPin, Clock, Phone, Gift, Mail } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { useCursor } from "@/components/CustomCursor";
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, CONTACT_EMAIL } from "@/lib/utils";
 
 export default function Footer() {
   const { setCursorText } = useCursor();
@@ -28,7 +29,7 @@ export default function Footer() {
               </div>
 
               <p className="font-jakarta text-sm text-[#DCCDB3] mt-4 max-w-sm leading-relaxed">
-                A permanent digital bakery catalogue & luxury pastry brand. Sculpting celebration layer cakes, small chops platters, and craft zobo elixirs in Victoria Island, Lagos.
+                A permanent digital bakery catalogue & luxury pastry brand. Sculpting celebration layer cakes, small chops platters, and craft zobo elixirs in Lagos.
               </p>
             </div>
 
@@ -45,7 +46,7 @@ export default function Footer() {
                 <InstagramIcon className="w-5 h-5" />
               </a>
               <a
-                href="https://wa.me/2348001234567"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full border border-[#FFF9E8]/20 text-[#FFF9E8] hover:bg-[#94191D] hover:border-[#94191D] transition-colors"
@@ -64,7 +65,7 @@ export default function Footer() {
               NAVIGATION
             </span>
             <ul className="space-y-3 font-bebas text-2xl tracking-wider text-[#FFF9E8]">
-              {["HOME", "CATALOGUE", "ABOUT", "CONTACT"].map((name) => {
+              {["HOME", "CATALOGUE", "JOURNAL", "ABOUT", "CONTACT"].map((name) => {
                 const href = name === "HOME" ? "/" : `/${name.toLowerCase()}`;
                 return (
                   <li key={name}>
@@ -91,8 +92,27 @@ export default function Footer() {
               <MapPin className="w-5 h-5 text-[#C9652C] shrink-0 mt-0.5" />
               <div className="font-jakarta text-sm text-[#DCCDB3]">
                 <span className="font-semibold text-[#FFF9E8] block">Studio Kitchen</span>
-                Victoria Island, Lagos, Nigeria
+                Lagos
               </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Phone className="w-5 h-5 text-[#C9652C] shrink-0 mt-0.5" />
+              <div className="font-jakarta text-sm text-[#DCCDB3]">
+                <span className="font-semibold text-[#FFF9E8] block">WhatsApp</span>
+                {WHATSAPP_DISPLAY}
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Mail className="w-5 h-5 text-[#C9652C] shrink-0 mt-0.5" />
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-jakarta text-sm text-[#DCCDB3] hover:text-[#FFF9E8] transition-colors"
+              >
+                <span className="font-semibold text-[#FFF9E8] block">Email</span>
+                {CONTACT_EMAIL}
+              </a>
             </div>
 
             <div className="flex items-start gap-3">

@@ -11,22 +11,22 @@ export default function InstagramSection() {
 
   const posts = [
     {
-      image: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=600&q=85",
+      image: "/images/cake/PHOTO-2026-08-13-22-49-00.webp",
       likes: "1.2k",
       comments: "84",
     },
     {
-      image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=85",
+      image: "/images/pasteries/1de17eb8-05d5-411d-98c0-d2925d4be71e.webp",
       likes: "2.4k",
       comments: "142",
     },
     {
-      image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=85",
+      image: "/images/drink/854210f2-1f91-4ea7-9002-b5151b82170e.webp",
       likes: "980",
       comments: "56",
     },
     {
-      image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=85",
+      image: "/images/cake/PHOTO-2026-08-13-22-49-02.webp",
       likes: "3.1k",
       comments: "210",
     },
@@ -71,7 +71,7 @@ export default function InstagramSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative aspect-square rounded-2xl overflow-hidden bg-[#241712] shadow-sm"
+              className="group relative aspect-square rounded-lg md:rounded-xl overflow-hidden bg-[#241712] shadow-sm"
               onMouseEnter={() => setCursorText("IG")}
               onMouseLeave={() => setCursorText("")}
             >

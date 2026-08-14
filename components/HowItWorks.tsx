@@ -13,21 +13,21 @@ export default function HowItWorks() {
       title: "BROWSE CATALOGUE",
       desc: "Explore our permanent digital bakery archive. Filter by cakes, pastries, or dessert boxes without needing an Instagram account.",
       image:
-        "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85",
+        "/images/cake/PHOTO-2026-08-13-22-48-59.webp",
     },
     {
       num: "02",
       title: "CHOOSE YOUR CRAVING",
       desc: "Click any item to view flavor profiles, ingredients, allergen information, size options, and lead times.",
       image:
-        "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85",
+        "/images/pasteries/0925afcb-7ae3-473f-8a2b-1f03fc3ae0c0.webp",
     },
     {
       num: "03",
       title: "ORDER DIRECTLY",
       desc: "Hit 'ORDER NOW' to send your exact pre-filled order selection straight to Mophe on WhatsApp for instant confirmation.",
       image:
-        "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85",
+        "/images/chef.webp",
     },
   ];
 
@@ -56,12 +56,12 @@ export default function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="group bg-[#F5F0D8] rounded-[2rem] p-6 border border-[#241712]/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+              className="group bg-[#F5F0D8] rounded-xl md:rounded-2xl p-5 sm:p-6 border border-[#241712]/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
               onMouseEnter={() => setCursorText("STEP")}
               onMouseLeave={() => setCursorText("")}
             >
               <div>
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-6">
+                <div className="relative w-full aspect-[4/3] rounded-lg md:rounded-xl overflow-hidden mb-6">
                   <Image
                     src={step.image}
                     alt={step.title}

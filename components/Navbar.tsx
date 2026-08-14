@@ -30,6 +30,7 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "CATALOGUE", href: "/catalogue" },
+    { label: "JOURNAL", href: "/journal" },
     { label: "ABOUT", href: "/about" },
     { label: "CONTACT", href: "/contact" },
   ];
@@ -39,8 +40,8 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrolled
-            ? "bg-[#F5F0D8]/90 backdrop-blur-md py-4 shadow-sm border-b border-[#241712]/10"
-            : "bg-transparent py-6"
+            ? "bg-[#F5F0D8]/90 backdrop-blur-md py-3 sm:py-4 shadow-sm border-b border-[#241712]/10"
+            : "bg-transparent py-4 sm:py-6"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -60,7 +61,9 @@ export default function Navbar() {
           {/* CENTER: Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-8 bg-[#FFF9E8]/80 backdrop-blur-sm px-6 py-2.5 rounded-full border border-[#241712]/10 shadow-xs">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive =
+                pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(`${link.href}/`));
               return (
                 <Link
                   key={link.href}
@@ -162,6 +165,7 @@ export default function Navbar() {
                 {[
                   { label: "HOME", href: "/" },
                   { label: "CATALOGUE", href: "/catalogue" },
+                  { label: "JOURNAL", href: "/journal" },
                   { label: "ABOUT THE BAKER", href: "/about" },
                   { label: "CUSTOM ORDERS", href: "/contact" },
                 ].map((item, index) => (

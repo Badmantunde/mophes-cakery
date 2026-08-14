@@ -50,7 +50,7 @@ export default function CategoryCards({ onSelectCategory }: CategoryCardsProps) 
                     onSelectCategory(cat.id);
                   }
                 }}
-                className="group relative flex flex-col justify-between h-[70vh] sm:h-[580px] w-full rounded-[2.5rem] p-6 overflow-hidden bg-[#241712] text-[#FFF9E8] border border-[#FFF9E8]/10 shadow-xl transition-all duration-500 hover:shadow-2xl"
+                className="group relative flex flex-col justify-between h-[52vh] min-h-[340px] max-h-[420px] sm:h-[520px] sm:max-h-none w-full rounded-xl md:rounded-2xl p-5 sm:p-6 overflow-hidden bg-[#241712] text-[#FFF9E8] border border-[#FFF9E8]/10 shadow-xl transition-all duration-500 hover:shadow-2xl"
                 onMouseEnter={() => setCursorText("EXPLORE")}
                 onMouseLeave={() => setCursorText("")}
               >

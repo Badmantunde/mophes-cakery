@@ -19,8 +19,9 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.2,
