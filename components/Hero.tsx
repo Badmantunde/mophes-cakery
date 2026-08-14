@@ -101,7 +101,7 @@ export default function Hero() {
         transition={{ duration: 0.9, delay: 0.35 }}
         className="relative flex-1 min-h-[46vh] w-full overflow-hidden"
       >
-        <div ref={imageRef} className="absolute inset-x-0 top-0 h-[108%] w-full">
+        <div ref={imageRef} className="absolute inset-x-0 top-0 h-[108%] w-full md:-top-[8%] md:h-[118%] lg:-top-[12%] lg:h-[124%]">
           <Image
             src={heroImage}
             alt="Illustrated celebration cakes from Mophe's Cakery"
