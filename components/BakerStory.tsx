@@ -40,8 +40,8 @@ export default function BakerStory() {
             </div>
           </div>
 
-          {/* Floating Badge Card Overlapping Image */}
-          <div className="absolute -bottom-4 right-3 sm:-bottom-6 sm:right-6 bg-[#94191D] text-[#FFF9E8] p-4 sm:p-5 rounded-xl md:rounded-2xl shadow-xl max-w-[200px] sm:max-w-[230px] border border-[#FFF9E8]/20">
+          {/* Floating Badge Card Overlapping Image — desktop only so it doesn't cover the founder caption */}
+          <div className="hidden lg:block absolute -bottom-6 right-6 bg-[#94191D] text-[#FFF9E8] p-5 rounded-2xl shadow-xl max-w-[230px] border border-[#FFF9E8]/20">
             <Gift className="w-8 h-8 text-[#C9652C] mb-2" />
             <span className="font-bebas text-2xl leading-none block">4 YEARS ON SEPT 1ST</span>
             <span className="font-jakarta text-xs text-[#DCCDB3] block mt-1">
